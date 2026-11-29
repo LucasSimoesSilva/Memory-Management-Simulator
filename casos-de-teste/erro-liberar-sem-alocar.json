@@ -1,0 +1,10 @@
+{
+  "name": "Erro - liberar sem alocar",
+  "totalMemory": 896,
+  "partitionType": "dynamic",
+  "algorithm": "first-fit",
+  "events": [
+    { "type": "allocate", "process": "P1", "size": 200 },
+    { "type": "free", "process": "P9" }
+  ]
+}

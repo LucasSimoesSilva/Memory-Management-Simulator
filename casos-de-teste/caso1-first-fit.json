@@ -1,0 +1,17 @@
+{
+  "name": "Caso 1 - First Fit",
+  "expected": "P6 recusado (tem 266 KB livres mas o maior espaço é 196 KB). Uso final 77%.",
+  "totalMemory": 896,
+  "partitionType": "dynamic",
+  "algorithm": "first-fit",
+  "events": [
+    { "type": "allocate", "process": "P1", "size": 200 },
+    { "type": "allocate", "process": "P2", "size": 250 },
+    { "type": "allocate", "process": "P3", "size": 150 },
+    { "type": "allocate", "process": "P4", "size": 100 },
+    { "type": "free", "process": "P2" },
+    { "type": "allocate", "process": "P5", "size": 180 },
+    { "type": "allocate", "process": "P6", "size": 230 },
+    { "type": "allocate", "process": "P7", "size": 60 }
+  ]
+}

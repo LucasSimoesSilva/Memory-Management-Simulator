@@ -1,0 +1,8 @@
+{
+  "name": "Erro - JSON quebrado",
+  "totalMemory": 896,
+  "events": [
+    { "type": "allocate", "process": "P1", "size": 200 }
+    { "type": "allocate", "process": "P2", "size": 100 }
+  ]
+}

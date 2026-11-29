@@ -1,5 +1,5 @@
 const ACTIVE_TAB_STORAGE_KEY = "memsim_active_tab";
-const VALID_TABS = ["configure", "simulate", "results", "compare", "tests"];
+const VALID_TABS = ["configure", "simulate", "results", "compare"];
 
 const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 
