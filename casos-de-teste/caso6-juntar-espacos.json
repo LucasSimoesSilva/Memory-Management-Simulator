@@ -1,0 +1,15 @@
+{
+  "name": "Caso 6 - Juntar espaços livres",
+  "expected": "Liberando P1 e P2 sobra um espaço de 400 KB e P4 entra em 0-350.",
+  "totalMemory": 896,
+  "partitionType": "dynamic",
+  "algorithm": "first-fit",
+  "events": [
+    { "type": "allocate", "process": "P1", "size": 200 },
+    { "type": "allocate", "process": "P2", "size": 200 },
+    { "type": "allocate", "process": "P3", "size": 200 },
+    { "type": "free", "process": "P1" },
+    { "type": "free", "process": "P2" },
+    { "type": "allocate", "process": "P4", "size": 350 }
+  ]
+}

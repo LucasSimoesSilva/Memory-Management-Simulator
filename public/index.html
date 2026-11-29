@@ -51,7 +51,6 @@
             <button type="button" class="nav-tab" data-tab="simulate">Simular</button>
             <button type="button" class="nav-tab" data-tab="results">Resultados</button>
             <button type="button" class="nav-tab" data-tab="compare">Comparar</button>
-            <button type="button" class="nav-tab" data-tab="tests">Testes</button>
         </nav>
     </header>
 
@@ -67,13 +66,24 @@
                         eventos.
                     </p>
                 </div>
-                <button type="button" id="cfg-btn-reset" class="btn cfg-btn-outline cfg-btn-reset" disabled>
-                    <span class="icon icon--restart" aria-hidden="true"></span>
-                    Limpar configuração
-                </button>
+                <div class="cfg-header-actions">
+                    <button type="button" id="cfg-btn-import" class="btn cfg-btn-outline cfg-btn-header">
+                        <span class="icon icon--upload" aria-hidden="true"></span>
+                        Importar JSON
+                    </button>
+                    <button type="button" id="cfg-btn-export" class="btn cfg-btn-outline cfg-btn-header" disabled>
+                        <span class="icon icon--download" aria-hidden="true"></span>
+                        Exportar JSON
+                    </button>
+                    <button type="button" id="cfg-btn-reset" class="btn cfg-btn-outline cfg-btn-reset" disabled>
+                        <span class="icon icon--restart" aria-hidden="true"></span>
+                        Limpar configuração
+                    </button>
+                </div>
+                <input type="file" id="cfg-import-file" accept=".json,application/json" hidden />
             </div>
 
-            <!-- Info banner (e.g. test case loaded from the Tests tab) -->
+            <!-- Aviso (ex.: caso importado) -->
             <div id="cfg-info-banner" class="alert-banner cfg-info-banner hidden" role="status">
                 <p id="cfg-info-text"></p>
                 <button type="button" id="cfg-info-close" class="btn btn-sm cfg-btn-outline">Fechar</button>
@@ -216,12 +226,13 @@
                     <div id="cfg-empty" class="cfg-empty">
                         <span class="icon icon--empty cfg-empty-icon" aria-hidden="true"></span>
                         <p class="cfg-empty-title">Nenhum evento cadastrado</p>
-                        <p class="cfg-empty-text">Adicione eventos de alocação e liberação no formulário acima, ou
-                            carregue
-                            um caso de teste pronto para começar mais rápido.</p>
-                        <button type="button" id="cfg-btn-sample" class="btn cfg-btn-outline cfg-btn-sample">Carregar
-                            Caso
-                            1</button>
+                        <p class="cfg-empty-text">Adicione eventos no formulário acima ou importe um caso de teste pronto
+                            em JSON para começar mais rápido.</p>
+                        <button type="button" id="cfg-btn-empty-import" class="btn cfg-btn-outline cfg-btn-sample">
+                            <span class="icon icon--upload" aria-hidden="true"></span>
+                            Importar JSON
+                        </button>
+                        <button type="button" id="cfg-btn-sample" class="cfg-link">ou usar o exemplo (Caso 1)</button>
                     </div>
 
                     <!-- Event table -->
@@ -266,6 +277,60 @@
                     <button type="button" id="cfg-btn-start" class="btn btn-primary" disabled>Iniciar simulação</button>
                 </div>
             </div>
+
+            <!-- Janela de importar JSON -->
+            <dialog id="cfg-import-dialog" class="cfg-dialog" aria-labelledby="cfg-import-title"
+                aria-describedby="cfg-import-subtitle">
+                <div class="cfg-dialog-head">
+                    <div>
+                        <h3 id="cfg-import-title" class="cfg-dialog-title">Importar caso de teste</h3>
+                        <p id="cfg-import-subtitle" class="cfg-dialog-subtitle">O arquivo substitui a configuração e a
+                            sequência de eventos atuais.</p>
+                    </div>
+                    <button type="button" class="cfg-dialog-close" data-import-cancel aria-label="Fechar">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2" stroke-linecap="round" aria-hidden="true">
+                            <path d="M6 6l12 12M18 6L6 18"></path>
+                        </svg>
+                    </button>
+                </div>
+
+                <div id="cfg-dropzone" class="cfg-dropzone" data-state="idle">
+                    <span class="icon icon--upload cfg-dropzone-icon" aria-hidden="true"></span>
+                    <p id="cfg-dropzone-title" class="cfg-dropzone-title">Arraste o arquivo .json aqui</p>
+                    <p id="cfg-dropzone-text" class="cfg-dropzone-text">ou</p>
+                    <button type="button" id="cfg-btn-pick" class="btn cfg-btn-outline btn-sm">Escolher arquivo</button>
+                </div>
+
+                <div id="cfg-import-errors" class="cfg-import-errors" role="alert" hidden>
+                    <p class="cfg-import-errors-title">Não foi possível importar. Nada foi alterado.</p>
+                    <ul id="cfg-import-errors-list"></ul>
+                </div>
+
+                <dl id="cfg-import-preview" class="cfg-import-preview" hidden></dl>
+
+                <details class="cfg-import-format">
+                    <summary>Formato esperado</summary>
+                    <pre>{
+  "name": "Caso 1 - Fragmentação externa",
+  "expected": "P6 é recusado por fragmentação externa.",
+  "totalMemory": 896,
+  "partitionType": "dynamic",
+  "algorithm": "first-fit",
+  "events": [
+    { "type": "allocate", "process": "P1", "size": 200 },
+    { "type": "free", "process": "P1" },
+    { "type": "compact" }
+  ]
+}</pre>
+                    <p class="cfg-hint">Para partições fixas use "partitionType": "fixed" e "partitions": [100, 200, 256, 340].</p>
+                </details>
+
+                <div class="cfg-dialog-actions">
+                    <button type="button" class="btn cfg-btn-outline" data-import-cancel>Cancelar</button>
+                    <button type="button" id="cfg-btn-import-confirm" class="btn btn-primary" disabled>Importar</button>
+                </div>
+            </dialog>
         </section>
         <!-- SIMULATE TAB -->
         <section id="tab-simulate" class="tab-panel" hidden aria-labelledby="sim-title">
@@ -674,7 +739,6 @@
 
         </section>
 
-        <section id="tab-tests" class="tab-panel" hidden></section>
 
         <!-- COMPARE TAB -->
         <section id="tab-compare" class="tab-panel" hidden>

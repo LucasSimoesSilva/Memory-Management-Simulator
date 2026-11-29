@@ -131,6 +131,8 @@
 .icon--restart { --icon: url("../assets/icons/restart.svg"); width: 14px; height: 14px; }
 .icon--trash { --icon: url("../assets/icons/trash.svg"); width: 20px; height: 20px; }
 .icon--empty { --icon: url("../assets/icons/empty-list.svg"); width: 39px; height: 35px; }
+.icon--upload { --icon: url("../assets/icons/upload.svg"); }
+.icon--download { --icon: url("../assets/icons/download.svg"); }
 
 .sr-only {
     position: absolute;

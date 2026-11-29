@@ -1252,3 +1252,266 @@
         transition-duration: 1ms !important;
     }
 }
+
+/* --- IMPORTAR / EXPORTAR JSON --- */
+
+.cfg-header-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.cfg-btn-header {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    min-height: 44px;
+    padding: 10px 18px;
+    font-weight: 500;
+}
+
+.cfg-btn-sample {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+}
+
+.cfg-empty .cfg-link {
+    margin-top: 2px;
+}
+
+/* janela de importar */
+.cfg-dialog {
+    width: min(620px, calc(100vw - 32px));
+    max-height: calc(100vh - 48px);
+    margin: auto;
+    padding: 26px 28px;
+    color: var(--text-primary);
+    background-color: var(--surface-card);
+    border: 1px solid var(--purple-primary);
+    border-radius: 14px;
+    box-shadow: 0 24px 64px rgba(0, 0, 0, 0.55);
+}
+
+.cfg-dialog[open] {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    animation: cfg-fade-up var(--dur-base) var(--ease-out);
+}
+
+.cfg-dialog::backdrop {
+    background: rgba(3, 0, 10, 0.72);
+    backdrop-filter: blur(2px);
+}
+
+.cfg-dialog-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 16px;
+}
+
+.cfg-dialog-title {
+    font-size: 1.2rem;
+    font-weight: 700;
+}
+
+.cfg-dialog-subtitle {
+    margin-top: 4px;
+    font-size: 0.85rem;
+    color: var(--text-muted);
+}
+
+.cfg-dialog-close {
+    flex: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    color: var(--text-muted);
+    background: none;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+.cfg-dialog-close:hover {
+    color: var(--text-primary);
+    background-color: rgba(93, 40, 199, 0.14);
+}
+
+.cfg-dialog-close:focus-visible,
+.cfg-dialog .btn:focus-visible,
+.cfg-import-format summary:focus-visible {
+    outline: 2px solid var(--purple-vibrant);
+    outline-offset: 2px;
+}
+
+.cfg-dropzone {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    padding: 26px 20px;
+    text-align: center;
+    border: 2px dashed var(--purple-primary);
+    border-radius: 12px;
+    background-color: var(--surface-inner);
+    transition: border-color var(--dur-fast), background-color var(--dur-fast);
+}
+
+.cfg-dropzone-icon {
+    width: 26px;
+    height: 26px;
+    color: var(--purple-vibrant);
+    margin-bottom: 2px;
+}
+
+.cfg-dropzone-title {
+    font-weight: 600;
+    font-family: var(--font-mono);
+    font-size: 0.92rem;
+    word-break: break-all;
+}
+
+.cfg-dropzone-text {
+    font-size: 0.82rem;
+    color: var(--text-muted);
+}
+
+.cfg-dropzone .btn {
+    margin-top: 6px;
+}
+
+.cfg-dropzone[data-state="ok"] {
+    border-color: var(--status-success-solid);
+    background-color: var(--status-success-bg);
+}
+
+.cfg-dropzone[data-state="ok"] .cfg-dropzone-icon {
+    color: var(--status-success-text);
+}
+
+.cfg-dropzone[data-state="error"] {
+    border-color: var(--status-danger-text);
+    background-color: var(--status-danger-bg);
+}
+
+.cfg-dropzone[data-state="error"] .cfg-dropzone-icon {
+    color: var(--status-danger-text);
+}
+
+.cfg-import-errors {
+    padding: 14px 16px;
+    font-size: 0.85rem;
+    line-height: 1.5;
+    color: #FFD1DE;
+    background-color: var(--status-danger-bg);
+    border: 1px solid var(--status-danger-text);
+    border-radius: 10px;
+}
+
+.cfg-import-errors[hidden] {
+    display: none;
+}
+
+.cfg-import-errors-title {
+    font-weight: 700;
+    margin-bottom: 6px;
+}
+
+.cfg-import-errors ul {
+    margin: 0;
+    padding-left: 18px;
+}
+
+.cfg-import-preview {
+    display: grid;
+    grid-template-columns: max-content minmax(0, 1fr);
+    gap: 8px 16px;
+    margin: 0;
+    padding: 14px 16px;
+    font-size: 0.85rem;
+    background-color: var(--surface-inner);
+    border: 1px solid var(--border-purple);
+    border-radius: 10px;
+}
+
+.cfg-import-preview[hidden] {
+    display: none;
+}
+
+.cfg-import-preview dt {
+    color: var(--text-muted);
+}
+
+.cfg-import-preview dd {
+    margin: 0;
+    line-height: 1.45;
+}
+
+.cfg-import-preview .is-expected {
+    color: var(--status-success-text);
+}
+
+.cfg-import-format summary {
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: #B9A8F5;
+    cursor: pointer;
+}
+
+.cfg-import-format pre {
+    margin: 10px 0 8px;
+    padding: 14px 16px;
+    overflow-x: auto;
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    line-height: 1.6;
+    color: #D8CCFF;
+    background-color: #05010F;
+    border: 1px solid var(--border-purple);
+    border-radius: 10px;
+}
+
+.cfg-dialog-actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: 10px;
+}
+
+.cfg-dialog-actions .btn {
+    min-height: 44px;
+    padding: 10px 20px;
+}
+
+@media (max-width: 600px) {
+    .cfg-header-actions,
+    .cfg-header-actions .btn {
+        width: 100%;
+    }
+
+    .cfg-header-actions .btn {
+        justify-content: center;
+    }
+
+    .cfg-dialog {
+        padding: 20px 18px;
+    }
+
+    .cfg-import-preview {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 2px;
+    }
+
+    .cfg-import-preview dd {
+        margin-bottom: 8px;
+    }
+
+    .cfg-dialog-actions .btn {
+        flex: 1 1 0;
+    }
+}

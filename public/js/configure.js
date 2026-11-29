@@ -22,6 +22,7 @@ import {
     validateNewEvent,
     validateSequence
 } from "./validation.js";
+import { ALGORITHM_NAMES, MODE_NAMES, buildCaseFile, caseFileName, parseCaseFile } from "./case-file.js";
 
 const MODE_HELP = {
     dynamic: "Cada processo recebe exatamente o espaço que pede. As lacunas entre processos podem gerar fragmentação externa.",
@@ -55,7 +56,9 @@ const view = {
     staggerRows: false,
     toast: null, // { events, timer }
     saveTimer: null,
-    wasReady: false
+    wasReady: false,
+    importResult: null,
+    caseMeta: null // nome/descricao do caso importado, usados no exportar
 };
 
 const el = {};
@@ -339,6 +342,7 @@ function renderActionBar(context, sequence) {
     el.summary.classList.toggle("is-blocked", blocked);
     el.btnStart.disabled = !ready;
     el.btnCompare.disabled = !ready;
+    el.btnExport.disabled = !ready;
 
     if (ready && !view.wasReady && !reducedMotion.matches) {
         restartAnimation(el.btnStart, "is-attention");
@@ -552,6 +556,7 @@ function handleReset() {
             : null
     };
 
+    view.caseMeta = null;
     loadDraft(createEmptyDraft(), { touched: false });
     // Also clears the applied config, the Simulate session and the Compare results:
     // the other tabs go back to their empty state (spec D10)
@@ -606,6 +611,113 @@ function showInfo(message) {
 }
 
 /* ------------------------------------------------------------------ */
+/* Importar / exportar JSON                                            */
+/* ------------------------------------------------------------------ */
+
+function openImportDialog() {
+    resetImportDialog();
+    el.importDialog.showModal();
+}
+
+function closeImportDialog() {
+    el.importDialog.close();
+    resetImportDialog();
+}
+
+function resetImportDialog() {
+    view.importResult = null;
+    el.importFile.value = "";
+    el.dropzone.dataset.state = "idle";
+    el.dropzoneTitle.textContent = "Arraste o arquivo .json aqui";
+    el.dropzoneText.textContent = "ou";
+    el.btnPick.textContent = "Escolher arquivo";
+    el.importErrors.hidden = true;
+    el.importPreview.hidden = true;
+    el.btnImportConfirm.disabled = true;
+}
+
+function readImportFile(file) {
+    if (!file) {
+        return;
+    }
+    const reader = new FileReader();
+    reader.onload = () => {
+        const result = parseCaseFile(reader.result);
+        el.dropzoneTitle.textContent = file.name;
+        el.btnPick.textContent = "Escolher outro arquivo";
+
+        if (!result.ok) {
+            view.importResult = null;
+            el.dropzone.dataset.state = "error";
+            el.dropzoneText.textContent = "contém erros";
+            el.importErrorsList.innerHTML = result.errors.map((msg) => `<li>${escapeHtml(msg)}</li>`).join("");
+            el.importErrors.hidden = false;
+            el.importPreview.hidden = true;
+            el.btnImportConfirm.disabled = true;
+            return;
+        }
+
+        view.importResult = result;
+        el.dropzone.dataset.state = "ok";
+        el.dropzoneText.textContent = plural(result.summary.total, "evento encontrado", "eventos encontrados");
+        el.importPreview.innerHTML = previewHtml(result);
+        el.importPreview.hidden = false;
+        el.importErrors.hidden = true;
+        el.btnImportConfirm.disabled = false;
+    };
+    reader.readAsText(file);
+}
+
+function previewHtml({ config, meta, summary }) {
+    const mode = config.partitionType === "fixed"
+        ? `${MODE_NAMES.fixed} (${config.partitions.join(", ")} KB)`
+        : MODE_NAMES.dynamic;
+    const events = [
+        plural(summary.allocations, "alocação", "alocações"),
+        plural(summary.frees, "liberação", "liberações"),
+        plural(summary.compactions, "compactação", "compactações")
+    ].join(", ");
+
+    let html = "";
+    if (meta.name) html += `<dt>Caso</dt><dd>${escapeHtml(meta.name)}</dd>`;
+    if (meta.description) html += `<dt>Descrição</dt><dd>${escapeHtml(meta.description)}</dd>`;
+    html += `<dt>Memória</dt><dd>${config.totalMemory} KB</dd>`;
+    html += `<dt>Modo</dt><dd>${mode}</dd>`;
+    html += `<dt>Algoritmo</dt><dd>${ALGORITHM_NAMES[config.algorithm]}</dd>`;
+    html += `<dt>Eventos</dt><dd>${events}</dd>`;
+    if (meta.expected) html += `<dt>Esperado</dt><dd class="is-expected">${escapeHtml(meta.expected)}</dd>`;
+    return html;
+}
+
+function confirmImport() {
+    const result = view.importResult;
+    if (!result) {
+        return;
+    }
+    closeImportDialog();
+    view.caseMeta = result.meta;
+    loadDraft(configToDraft(result.config), { stagger: true });
+
+    let message = result.meta.name ? `"${result.meta.name}" importado.` : "Caso importado.";
+    message += result.meta.expected ? ` Esperado: ${result.meta.expected}` : " Revise e inicie a simulação.";
+    showInfo(message);
+}
+
+function exportCase() {
+    const config = draftToConfig(draft);
+    if (!config) {
+        return;
+    }
+    const meta = view.caseMeta || {};
+    const blob = new Blob([buildCaseFile(config, meta)], { type: "application/json" });
+    const link = document.createElement("a");
+    link.href = URL.createObjectURL(blob);
+    link.download = caseFileName(meta);
+    link.click();
+    URL.revokeObjectURL(link.href);
+}
+
+/* ------------------------------------------------------------------ */
 /* Init                                                                */
 /* ------------------------------------------------------------------ */
 
@@ -653,6 +765,19 @@ function cacheElements() {
     el.btnCompare = byId("cfg-btn-compare");
     el.btnStart = byId("cfg-btn-start");
     el.btnReset = byId("cfg-btn-reset");
+    el.btnImport = byId("cfg-btn-import");
+    el.btnEmptyImport = byId("cfg-btn-empty-import");
+    el.btnExport = byId("cfg-btn-export");
+    el.importFile = byId("cfg-import-file");
+    el.importDialog = byId("cfg-import-dialog");
+    el.dropzone = byId("cfg-dropzone");
+    el.dropzoneTitle = byId("cfg-dropzone-title");
+    el.dropzoneText = byId("cfg-dropzone-text");
+    el.btnPick = byId("cfg-btn-pick");
+    el.importErrors = byId("cfg-import-errors");
+    el.importErrorsList = byId("cfg-import-errors-list");
+    el.importPreview = byId("cfg-import-preview");
+    el.btnImportConfirm = byId("cfg-btn-import-confirm");
 }
 
 function bindEvents() {
@@ -758,24 +883,29 @@ function bindEvents() {
 
     el.toastUndo.addEventListener("click", undoDelete);
     el.btnReset.addEventListener("click", handleReset);
-    el.btnSample.addEventListener("click", () => loadDraft(configToDraft(SAMPLE_CONFIG), { stagger: true }));
+    el.btnSample.addEventListener("click", () => {
+        view.caseMeta = { name: "Caso 1 - Fragmentação externa" };
+        loadDraft(configToDraft(SAMPLE_CONFIG), { stagger: true });
+    });
+
+    el.btnImport.addEventListener("click", openImportDialog);
+    el.btnEmptyImport.addEventListener("click", openImportDialog);
+    el.btnExport.addEventListener("click", exportCase);
+    el.btnPick.addEventListener("click", () => el.importFile.click());
+    el.importFile.addEventListener("change", () => readImportFile(el.importFile.files[0]));
+    el.btnImportConfirm.addEventListener("click", confirmImport);
+    el.importDialog.querySelectorAll("[data-import-cancel]").forEach((btn) => btn.addEventListener("click", closeImportDialog));
+    el.dropzone.addEventListener("dragover", (event) => event.preventDefault());
+    el.dropzone.addEventListener("drop", (event) => {
+        event.preventDefault();
+        readImportFile(event.dataTransfer.files[0]);
+    });
     el.btnStart.addEventListener("click", () => applyAndGo("simulate"));
     el.btnCompare.addEventListener("click", () => applyAndGo("compare"));
     el.infoClose.addEventListener("click", () => el.infoBanner.classList.add("hidden"));
 
     // Applied config changed elsewhere: refresh the "not applied" indicator
     window.addEventListener("memsim:config-updated", () => render());
-
-    // Integration with the Tests tab (spec F15)
-    window.addEventListener("memsim:load-config-draft", (event) => {
-        const { config, label } = event.detail ?? {};
-        if (!config) {
-            return;
-        }
-        loadDraft(configToDraft(config), { stagger: true });
-        showInfo(`Caso de teste ${label ? `'${label}' ` : ""}carregado. Revise e inicie a simulação.`);
-        switchTab("configure");
-    });
 
     window.addEventListener("memsim:tab-changed", (event) => {
         if (event.detail?.tabName === "configure") {
