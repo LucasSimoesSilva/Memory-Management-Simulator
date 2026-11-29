@@ -16,6 +16,7 @@
     <link rel="stylesheet" href="css/compare.css" />
     <link rel="stylesheet" href="css/simulate.css" />
     <link rel="stylesheet" href="css/configure.css" />
+    <link rel="stylesheet" href="css/results.css" />
 </head>
 
 <body>
@@ -439,7 +440,240 @@
             </div>
 
         </section>
-        <section id="tab-results" class="tab-panel" hidden></section>
+                <!-- RESULTS TAB -->
+        <section id="tab-results" class="tab-panel" hidden aria-labelledby="res-title">
+
+            <div class="page-header res-reveal" style="--i: 0;">
+                <div>
+                    <h2 id="res-title">Resultados</h2>
+                    <p id="res-subtitle" class="subtitle">Nenhuma simulação executada</p>
+                </div>
+
+                <div class="res-header-actions">
+                    <button type="button" id="res-btn-export" class="btn res-btn-outline" disabled>
+                        Exportar CSV
+                    </button>
+                    <button type="button" id="res-btn-secondary" class="btn btn-primary" data-go-tab="configure">
+                        Configurar uma simulação
+                    </button>
+                </div>
+            </div>
+
+            <!-- Empty / pending simulation banner -->
+            <div id="res-empty-banner" class="alert-banner res-empty-banner" role="status">
+                <p id="res-empty-message">
+                    Nenhuma simulação foi executada ainda. Os números abaixo são preenchidos quando a simulação chega ao último evento.
+                </p>
+                <div class="res-banner-actions">
+                    <button type="button" id="res-btn-run-now" class="btn btn-primary btn-sm" hidden>
+                        Executar até o fim
+                    </button>
+                </div>
+            </div>
+
+            <!-- 7 SUMMARY METRIC CARDS -->
+            <div id="res-kpis" class="res-kpi-grid res-reveal" style="--i: 1;">
+                <article class="res-kpi-card is-empty" data-kpi="allocated">
+                    <span class="res-kpi-label">Processos alocados</span>
+                    <strong class="res-kpi-value">Aguardando simulação</strong>
+                    <span class="res-kpi-sub">pedidos de alocação</span>
+                </article>
+
+                <article class="res-kpi-card is-empty" data-kpi="refused">
+                    <span class="res-kpi-label">Recusados</span>
+                    <strong class="res-kpi-value">Aguardando simulação</strong>
+                    <span class="res-kpi-sub">--</span>
+                </article>
+
+                <article class="res-kpi-card is-empty" data-kpi="utilization">
+                    <span class="res-kpi-label">Utilização final</span>
+                    <strong class="res-kpi-value">Aguardando simulação</strong>
+                    <span class="res-kpi-sub">--</span>
+                </article>
+
+                <article class="res-kpi-card is-empty" data-kpi="freeMemory">
+                    <span class="res-kpi-label">Memória livre</span>
+                    <strong class="res-kpi-value">Aguardando simulação</strong>
+                    <span class="res-kpi-sub">--</span>
+                </article>
+
+                <article class="res-kpi-card is-empty" data-kpi="largestHole">
+                    <span class="res-kpi-label">Maior lacuna</span>
+                    <strong class="res-kpi-value">Aguardando simulação</strong>
+                    <span class="res-kpi-sub">--</span>
+                </article>
+
+                <article class="res-kpi-card is-empty" data-kpi="externalFrag">
+                    <span class="res-kpi-label">Fragmentação externa</span>
+                    <strong class="res-kpi-value">Aguardando simulação</strong>
+                    <span class="res-kpi-sub">final de execução</span>
+                </article>
+
+                <article class="res-kpi-card is-empty" data-kpi="internalFrag">
+                    <span class="res-kpi-label">Fragmentação interna</span>
+                    <strong class="res-kpi-value">Aguardando simulação</strong>
+                    <span class="res-kpi-sub">--</span>
+                </article>
+            </div>
+
+            <!-- FINAL STATE OF MEMORY -->
+            <article class="card res-reveal" style="--i: 2;">
+                <header class="res-card-head">
+                    <h3 class="card-title">Estado final da memória</h3>
+                    <ul id="res-memory-legend" class="res-legend" aria-label="Legenda do mapa de memória"></ul>
+                </header>
+
+                <div id="res-memory-empty" class="res-placeholder">
+                    <p>O mapa final da memória aparece aqui.</p>
+                </div>
+
+                <div id="res-memory-map" class="res-memory-map" hidden>
+                    <div id="res-memory-bar" class="memory-bar res-memory-bar" role="img"></div>
+                    <div id="res-memory-ruler" class="memory-ruler res-memory-ruler" aria-hidden="true"></div>
+                </div>
+
+                <p id="res-memory-note" class="res-memory-note" hidden></p>
+            </article>
+
+            <!-- COMPACTION EFFECT (only shown when compaction occurred) -->
+            <article id="res-compaction-card" class="card res-compaction-card res-reveal" style="--i: 3;" hidden>
+                <h3 class="card-title">Efeito da compactação</h3>
+                <p id="res-compaction-summary" class="res-compaction-summary"></p>
+
+                <div class="table-wrapper res-table-frame">
+                    <table class="data-table res-compaction-table">
+                        <thead>
+                            <tr>
+                                <th>Métrica</th>
+                                <th>Sem compactação</th>
+                                <th>Com compactação</th>
+                            </tr>
+                        </thead>
+                        <tbody id="res-compaction-body"></tbody>
+                    </table>
+                </div>
+            </article>
+
+            <!-- EVENT HISTORY -->
+            <article class="card res-reveal" style="--i: 4;">
+                <h3 class="card-title">Histórico de eventos</h3>
+
+                <div class="table-wrapper res-table-frame">
+                    <table class="data-table res-history-table">
+                        <thead>
+                            <tr>
+                                <th class="res-col-idx">#</th>
+                                <th>Evento</th>
+                                <th>Resultado</th>
+                                <th>Endereços</th>
+                                <th>Livre após</th>
+                                <th>Maior lacuna</th>
+                            </tr>
+                        </thead>
+                        <tbody id="res-history-body">
+                            <tr>
+                                <td colspan="6" class="empty-table-cell">Nenhum evento executado.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </article>
+
+            <!-- SAME WORKLOAD IN FIXED PARTITIONS -->
+            <article id="res-fixed-card" class="card res-reveal" style="--i: 5;">
+                <h3 class="card-title">Mesma carga em partições fixas</h3>
+                <p id="res-fixed-subtitle" class="card-subtitle">
+                    Partições de 100, 200, 256 e 340 KB com First Fit. O espaço que sobra dentro de cada partição ocupada é fragmentação interna.
+                </p>
+                <p id="res-fixed-compaction-note" class="res-fixed-note" hidden>
+                    A compactação não se aplica aqui: em partições fixas cada processo fica preso à sua partição, então os números abaixo são os mesmos de uma execução sem compactação.
+                </p>
+
+                <div id="res-fixed-empty" class="res-placeholder">
+                    <p>As partições e o desperdício interno aparecem aqui.</p>
+                </div>
+
+                <div id="res-fixed-content" class="res-fixed-content" hidden>
+                    <div id="res-fixed-bar" class="memory-bar is-fixed res-fixed-bar" role="img"></div>
+                    <div id="res-fixed-ruler" class="memory-ruler res-memory-ruler" aria-hidden="true"></div>
+
+                    <div class="table-wrapper res-table-frame res-fixed-table-wrap">
+                        <table class="data-table res-fixed-table">
+                            <thead>
+                                <tr>
+                                    <th>Partição</th>
+                                    <th>Endereços</th>
+                                    <th>Processo</th>
+                                    <th>Fragmentação interna</th>
+                                </tr>
+                            </thead>
+                            <tbody id="res-fixed-body"></tbody>
+                        </table>
+                    </div>
+
+                    <div class="res-fixed-kpis">
+                        <div class="res-fixed-kpi">
+                            <span>Fragmentação interna total</span>
+                            <strong id="res-fixed-internal">--</strong>
+                        </div>
+                        <div class="res-fixed-kpi">
+                            <span>Utilização real</span>
+                            <strong id="res-fixed-util">--</strong>
+                        </div>
+                        <div class="res-fixed-kpi">
+                            <span>Recusados (sem partição livre)</span>
+                            <strong id="res-fixed-refused">--</strong>
+                        </div>
+                    </div>
+                </div>
+            </article>
+
+            <!-- HOW WE CALCULATE -->
+            <article class="card res-reveal" style="--i: 6;">
+                <h3 class="card-title">Como calculamos</h3>
+                <p class="card-subtitle">Fórmulas usadas pelo simulador, com os valores desta execução</p>
+
+                <div class="res-formulas-grid">
+                    <div class="res-formula-card">
+                        <h4>Utilização da memória</h4>
+                        <code class="res-formula-expr">memória ocupada ÷ área disponível</code>
+                        <p id="res-formula-util" class="res-formula-live">aparece após a simulação</p>
+                        <p class="res-formula-desc">
+                            Quanto da área destinada a processos está realmente em uso no fim da execução.
+                        </p>
+                    </div>
+
+                    <div class="res-formula-card">
+                        <h4>Fragmentação externa</h4>
+                        <code class="res-formula-expr">1 - (maior lacuna ÷ memória livre total)</code>
+                        <p id="res-formula-ext" class="res-formula-live">aparece após a simulação</p>
+                        <p class="res-formula-desc">
+                            Mede o quanto a memória livre está espalhada. 0% significa uma única lacuna; perto de 100%, muitas lacunas pequenas.
+                        </p>
+                    </div>
+
+                    <div class="res-formula-card">
+                        <h4>Fragmentação interna</h4>
+                        <code class="res-formula-expr">∑ (tamanho da partição - tamanho do processo)</code>
+                        <p id="res-formula-int" class="res-formula-live">aparece após a simulação</p>
+                        <p class="res-formula-desc">
+                            Só existe em partições fixas: é o espaço reservado a um processo que ele não usa.
+                        </p>
+                    </div>
+
+                    <div class="res-formula-card">
+                        <h4>Taxa de alocação</h4>
+                        <code class="res-formula-expr">pedidos atendidos ÷ pedidos de alocação</code>
+                        <p id="res-formula-rate" class="res-formula-live">aparece após a simulação</p>
+                        <p class="res-formula-desc">
+                            Quantos processos conseguiram entrar na memória. Liberações não entram na conta.
+                        </p>
+                    </div>
+                </div>
+            </article>
+
+        </section>
+
         <section id="tab-tests" class="tab-panel" hidden></section>
 
         <!-- COMPARE TAB -->
@@ -688,6 +922,7 @@
     <script type="module" src="js/compare.js"></script>
     <script type="module" src="js/simulate.js"></script>
     <script type="module" src="js/configure.js"></script>
+    <script type="module" src="js/results.js"></script>
 </body>
 
 </html>
