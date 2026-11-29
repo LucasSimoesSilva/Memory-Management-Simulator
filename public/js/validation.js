@@ -1,17 +1,17 @@
 /**
- * Pure validation rules for the simulation configuration (Configure tab spec §6–§7).
+ * Pure validation rules for the simulation configuration.
  * No DOM access: reusable by the Configure and Tests tabs.
  */
 
 export const LIMITS = {
-    minTotalMemory: 64,
+    minTotalMemory: 10,
     maxTotalMemory: 65536,
     maxEvents: 50,
     maxIdLength: 8
 };
 
 const ID_PATTERN = /^[A-Z0-9_-]{1,8}$/;
-const INT_PATTERN = /^\d+$/;
+const INT_PATTERN = /^[+-]?\d+$/;
 
 export function parseIntStrict(value) {
     const text = String(value ?? "").trim();

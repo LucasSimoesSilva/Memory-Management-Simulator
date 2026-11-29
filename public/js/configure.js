@@ -195,7 +195,7 @@ function renderPartitions(context) {
 
     const messages = {
         empty: "Informe os tamanhos das partições.",
-        invalid: "Use apenas inteiros positivos separados por vírgula.",
+        invalid: "Use apenas inteiros maiores que 0, separados por vírgula.",
         unknown: `Soma: ${partitions.sum} KB - preencha a memória total para comparar`,
         equal: `Soma: ${partitions.sum} KB - igual à memória total`,
         under: `Soma: ${partitions.sum} KB - ${partitions.leftover} KB ficam sem partição`,

@@ -2,7 +2,7 @@
    SIMULATE TAB
    Shared tokens live in global.css. Shared components reused here:
    .card, .card-title, .btn, .page-header, .subtitle, .alert-banner,
-   .memory-bar, .memory-segment, .memory-ruler, .data-table, .table-wrapper
+   .memory-bar, .memory-segment
    ===================================================================== */
 
 /* --- ENTRY ANIMATION --- */
