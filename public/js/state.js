@@ -94,10 +94,10 @@ export const appState = loadStateFromStorage();
 export function hasValidConfig(config = appState.config) {
     return Boolean(
         config &&
-            typeof config === "object" &&
-            Number(config.totalMemory) > 0 &&
-            Array.isArray(config.events) &&
-            config.events.length > 0
+        typeof config === "object" &&
+        Number(config.totalMemory) > 0 &&
+        Array.isArray(config.events) &&
+        config.events.length > 0
     );
 }
 
