@@ -1,0 +1,45 @@
+{
+  "name": "Caso 3 - Compactação de Memória",
+  "expected": "P3 (45 KB) falha antes da compactação por fragmentação externa; após compactar, P1 e P2 são deslocados e formam um bloco livre contíguo de 50 KB.",
+  "totalMemory": 100,
+  "partitionType": "dynamic",
+  "algorithm": "first-fit",
+  "events": [
+    {
+      "type": "allocate",
+      "process": "TMP1",
+      "size": 30
+    },
+    {
+      "type": "allocate",
+      "process": "P1",
+      "size": 30
+    },
+    {
+      "type": "allocate",
+      "process": "P2",
+      "size": 20
+    },
+    {
+      "type": "allocate",
+      "process": "TMP2",
+      "size": 20
+    },
+    {
+      "type": "free",
+      "process": "TMP1"
+    },
+    {
+      "type": "free",
+      "process": "TMP2"
+    },
+    {
+      "type": "allocate",
+      "process": "P3",
+      "size": 45
+    },
+    {
+      "type": "compact"
+    }
+  ]
+}

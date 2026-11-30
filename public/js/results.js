@@ -9,6 +9,7 @@ import {
     setSimulationSession
 } from "./state.js";
 import { getActiveTab, switchTab } from "./tabs.js";
+import { escapeHtml, formatPercent, restartAnimation } from "./generic-helper.js";
 
 const OUTCOME_LABELS = {
     allocated: "Alocado",
@@ -28,27 +29,10 @@ let requestToken = 0;
 /* Helpers                                                             */
 /* ------------------------------------------------------------------ */
 
-function escapeHtml(text) {
-    const div = document.createElement("div");
-    div.textContent = String(text ?? "");
-    return div.innerHTML;
-}
-
-function formatPercent(value) {
-    return `${Number(value ?? 0).toFixed(1).replace(".", ",")}%`;
-}
-
 function currentAlgorithm() {
     return appState.config?.algorithm && ALGORITHM_LABELS[appState.config.algorithm]
         ? appState.config.algorithm
         : "first-fit";
-}
-
-function restartAnimation(node, className) {
-    if (!node) return;
-    node.classList.remove(className);
-    void node.offsetWidth;
-    node.classList.add(className);
 }
 
 /**

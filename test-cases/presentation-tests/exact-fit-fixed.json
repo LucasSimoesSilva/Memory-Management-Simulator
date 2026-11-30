@@ -1,0 +1,19 @@
+{
+  "name": "Caso 5 - Ajuste Exato (Partição Fixa)",
+  "expected": "P1 (20 KB) é alocado na partição fixa de 20 KB com 0 KB de fragmentação interna.",
+  "totalMemory": 100,
+  "partitionType": "fixed",
+  "partitions": [
+    30,
+    20,
+    50
+  ],
+  "algorithm": "first-fit",
+  "events": [
+    {
+      "type": "allocate",
+      "process": "P1",
+      "size": 20
+    }
+  ]
+}

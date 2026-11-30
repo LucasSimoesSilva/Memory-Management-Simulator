@@ -8,6 +8,7 @@ import {
     setSimulationSession
 } from "./state.js";
 import { getActiveTab } from "./tabs.js";
+import { escapeHtml, formatPercent, restartAnimation } from "./generic-helper.js";
 
 const BASE_INTERVAL_MS = 1600;
 const COUNT_UP_MS = 400;
@@ -80,16 +81,6 @@ const el = {};
 /* Helpers                                                             */
 /* ------------------------------------------------------------------ */
 
-function escapeHtml(text) {
-    const div = document.createElement("div");
-    div.textContent = String(text ?? "");
-    return div.innerHTML;
-}
-
-function formatPercent(value) {
-    return `${Number(value ?? 0).toFixed(1).replace(".", ",")}%`;
-}
-
 function currentAlgorithm() {
     return appState.config?.algorithm && ALGORITHM_LABELS[appState.config.algorithm]
         ? appState.config.algorithm
@@ -147,15 +138,6 @@ function blockName(block) {
         return "Não particionado";
     }
     return block.isFree ? "Livre" : block.process;
-}
-
-function restartAnimation(node, className) {
-    if (!node) {
-        return;
-    }
-    node.classList.remove(className);
-    void node.offsetWidth; // Force reflow so the animation runs again
-    node.classList.add(className);
 }
 
 function persist() {

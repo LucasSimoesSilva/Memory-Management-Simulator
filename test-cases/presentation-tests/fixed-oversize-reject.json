@@ -1,0 +1,20 @@
+{
+  "name": "Caso 7 - Recusa por Tamanho Individual (Partição Fixa)",
+  "expected": "P1 (30 KB) é recusado mesmo com 100 KB livres no total, pois nenhuma partição individual comporta 30 KB.",
+  "totalMemory": 100,
+  "partitionType": "fixed",
+  "partitions": [
+    25,
+    25,
+    25,
+    25
+  ],
+  "algorithm": "first-fit",
+  "events": [
+    {
+      "type": "allocate",
+      "process": "P1",
+      "size": 30
+    }
+  ]
+}

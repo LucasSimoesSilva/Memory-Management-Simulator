@@ -1,0 +1,14 @@
+{
+  "name": "Caso 17 - Processo Maior que a Memória Total",
+  "expected": "P1 (150 KB) é recusado imediatamente por exceder a capacidade total de 100 KB da memória.",
+  "totalMemory": 100,
+  "partitionType": "dynamic",
+  "algorithm": "first-fit",
+  "events": [
+    {
+      "type": "allocate",
+      "process": "P1",
+      "size": 150
+    }
+  ]
+}

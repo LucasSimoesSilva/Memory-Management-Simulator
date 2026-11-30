@@ -1,0 +1,47 @@
+{
+  "name": "Caso 11 - Limite Worst Fit",
+  "expected": "P2 e P3 (10 KB cada) quebram ambos os blocos livres de 49 KB em 39 KB cada, fazendo P4 (45 KB) falhar por fragmentação externa.",
+  "totalMemory": 100,
+  "partitionType": "dynamic",
+  "algorithm": "worst-fit",
+  "events": [
+    {
+      "type": "allocate",
+      "process": "TMP1",
+      "size": 49
+    },
+    {
+      "type": "allocate",
+      "process": "P1",
+      "size": 2
+    },
+    {
+      "type": "allocate",
+      "process": "TMP2",
+      "size": 49
+    },
+    {
+      "type": "free",
+      "process": "TMP1"
+    },
+    {
+      "type": "free",
+      "process": "TMP2"
+    },
+    {
+      "type": "allocate",
+      "process": "P2",
+      "size": 10
+    },
+    {
+      "type": "allocate",
+      "process": "P3",
+      "size": 10
+    },
+    {
+      "type": "allocate",
+      "process": "P4",
+      "size": 45
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "name": "Caso 15 - Valores Zero ou Negativos",
+  "expected": "Memória total zero e alocações com tamanho zero ou negativo são rejeitadas pela validação de entrada.",
+  "totalMemory": 0,
+  "partitionType": "dynamic",
+  "algorithm": "first-fit",
+  "events": [
+    {
+      "type": "allocate",
+      "process": "P1",
+      "size": 0
+    },
+    {
+      "type": "allocate",
+      "process": "P2",
+      "size": -10
+    }
+  ]
+}

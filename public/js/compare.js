@@ -7,6 +7,7 @@ import {
     hasValidConfig,
     saveSimulationResults
 } from "./state.js";
+import { escapeHtml } from "./generic-helper.js";
 
 const LEGEND_ITEMS = {
     process: { label: "Processo (cada um com sua cor)", swatch: 'style="--segment-color: var(--mem-indigo);"' },
@@ -97,12 +98,6 @@ function formatNumber(value) {
         minimumFractionDigits: 1,
         maximumFractionDigits: 1
     });
-}
-
-function escapeHtml(text) {
-    const div = document.createElement("div");
-    div.textContent = String(text ?? "");
-    return div.innerHTML;
 }
 
 function getSelectedAlgorithms() {

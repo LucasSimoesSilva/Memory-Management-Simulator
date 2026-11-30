@@ -9,6 +9,7 @@ import {
     saveSimulationResults,
     setSimulationSession
 } from "./state.js";
+import { escapeHtml, plural, restartAnimation } from "./generic-helper.js";
 import { getActiveTab, switchTab } from "./tabs.js";
 import {
     LIMITS,
@@ -22,11 +23,11 @@ import {
     validateNewEvent,
     validateSequence
 } from "./validation.js";
-import { ALGORITHM_NAMES, MODE_NAMES, buildCaseFile, caseFileName, parseCaseFile } from "./case-file.js";
+import { ALGORITHM_NAMES, MODE_NAMES, buildCaseFile, caseFileName, parseCaseFile } from "./case-helper.js";
 
 const MODE_HELP = {
-    dynamic: "Cada processo recebe exatamente o espaço que pede. As lacunas entre processos podem gerar fragmentação externa.",
-    fixed: "A memória é dividida em partições de tamanho fixo. Cada partição recebe no máximo um processo, e a sobra dentro dela é fragmentação interna."
+    dynamic: "Cada processo recebe exatamente o espaço que pede.",
+    fixed: "A memória é dividida em partições de tamanho fixo. Cada partição recebe no máximo um processo."
 };
 
 const FORM_HELP = {
@@ -66,22 +67,6 @@ const el = {};
 /* ------------------------------------------------------------------ */
 /* Helpers                                                             */
 /* ------------------------------------------------------------------ */
-
-function escapeHtml(text) {
-    const div = document.createElement("div");
-    div.textContent = String(text ?? "");
-    return div.innerHTML;
-}
-
-function plural(count, singular, pluralForm) {
-    return `${count} ${count === 1 ? singular : pluralForm}`;
-}
-
-function restartAnimation(node, className) {
-    node.classList.remove(className);
-    void node.offsetWidth;
-    node.classList.add(className);
-}
 
 function saveDraft({ immediate = false } = {}) {
     clearTimeout(view.saveTimer);

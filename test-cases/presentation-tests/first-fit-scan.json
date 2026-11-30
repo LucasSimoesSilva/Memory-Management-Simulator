@@ -1,0 +1,70 @@
+{
+  "name": "Caso 13 - Varrimento Inicial (First Fit)",
+  "expected": "P4 e P5 (5 KB cada) ignoram os três buracos iniciais de 2 KB e são alocados sequencialmente no bloco final de 15 KB, deixando 5 KB livres.",
+  "totalMemory": 30,
+  "partitionType": "dynamic",
+  "algorithm": "first-fit",
+  "events": [
+    {
+      "type": "allocate",
+      "process": "TMP1",
+      "size": 2
+    },
+    {
+      "type": "allocate",
+      "process": "P1",
+      "size": 3
+    },
+    {
+      "type": "allocate",
+      "process": "TMP2",
+      "size": 2
+    },
+    {
+      "type": "allocate",
+      "process": "P2",
+      "size": 3
+    },
+    {
+      "type": "allocate",
+      "process": "TMP3",
+      "size": 2
+    },
+    {
+      "type": "allocate",
+      "process": "P3",
+      "size": 3
+    },
+    {
+      "type": "allocate",
+      "process": "TMP4",
+      "size": 15
+    },
+    {
+      "type": "free",
+      "process": "TMP1"
+    },
+    {
+      "type": "free",
+      "process": "TMP2"
+    },
+    {
+      "type": "free",
+      "process": "TMP3"
+    },
+    {
+      "type": "free",
+      "process": "TMP4"
+    },
+    {
+      "type": "allocate",
+      "process": "P4",
+      "size": 5
+    },
+    {
+      "type": "allocate",
+      "process": "P5",
+      "size": 5
+    }
+  ]
+}

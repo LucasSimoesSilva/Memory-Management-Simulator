@@ -1,10 +1,9 @@
-// Leitura e geracao dos arquivos de caso de teste (Importar / Exportar JSON)
 import { buildContext, configToDraft, draftToConfig, validateSequence } from "./validation.js";
 
 export const ALGORITHM_NAMES = { "first-fit": "First Fit", "best-fit": "Best Fit", "worst-fit": "Worst Fit" };
 export const MODE_NAMES = { dynamic: "Partições variáveis", fixed: "Partições fixas" };
 
-// Le o texto do arquivo e devolve { ok, config, meta, summary } ou { ok: false, errors }
+// Reads the file text and returns { ok, config, meta, summary } or { ok: false, errors }
 export function parseCaseFile(text) {
     let data;
     try {
@@ -34,14 +33,14 @@ export function parseCaseFile(text) {
     if (!Array.isArray(data.events) || data.events.length === 0) {
         errors.push("Falta a lista de eventos (events).");
     } else {
-        data.events.forEach((event, i) => {
-            const n = i + 1;
+        data.events.forEach((event, index) => {
+            const eventNumber = index + 1;
             if (!["allocate", "free", "compact"].includes(event.type)) {
-                errors.push(`Evento ${n}: tipo inválido (use allocate, free ou compact).`);
+                errors.push(`Evento ${eventNumber}: tipo inválido (use allocate, free ou compact).`);
             } else if (event.type !== "compact" && !event.process) {
-                errors.push(`Evento ${n}: falta o processo.`);
+                errors.push(`Evento ${eventNumber}: falta o processo.`);
             } else if (event.type === "allocate" && !(event.size > 0)) {
-                errors.push(`Evento ${n}: falta o tamanho de ${event.process}.`);
+                errors.push(`Evento ${eventNumber}: falta o tamanho de ${event.process}.`);
             }
         });
     }
@@ -50,7 +49,7 @@ export function parseCaseFile(text) {
         return { ok: false, errors };
     }
 
-    // depois de ler, usa as mesmas regras do formulario da aba Configurar
+    // After reading, applies the same rules as the Configure tab form
     const draft = configToDraft(data);
     const context = buildContext(draft);
     const sequence = validateSequence(draft.events, context);
@@ -59,7 +58,7 @@ export function parseCaseFile(text) {
         errors.push(context.params.errors.totalMemory);
     }
     sequence.rows.forEach((row) => {
-        row.errors.forEach((msg) => errors.push(`Evento ${row.index}: ${msg}`));
+        row.errors.forEach((message) => errors.push(`Evento ${row.index}: ${message}`));
     });
 
     const config = draftToConfig(draft);
@@ -78,7 +77,7 @@ export function parseCaseFile(text) {
     };
 }
 
-// Monta o texto do arquivo exportado (um evento por linha)
+// Builds the exported file text (one event per line)
 export function buildCaseFile(config, meta = {}) {
     const lines = ["{"];
     if (meta.name) lines.push(`  "name": ${JSON.stringify(meta.name)},`);
@@ -104,11 +103,11 @@ export function buildCaseFile(config, meta = {}) {
 }
 
 export function caseFileName(meta = {}) {
-    const name = (meta.name || "memsim-caso")
+    const slug = (meta.name || "memsim-caso")
         .normalize("NFD")
         .replace(/[̀-ͯ]/g, "")
         .toLowerCase()
         .replace(/[^a-z0-9]+/g, "-")
         .replace(/^-|-$/g, "");
-    return `${name}.json`;
+    return `${slug}.json`;
 }

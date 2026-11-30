@@ -1,0 +1,14 @@
+{
+  "name": "Caso 16 - Alocação Total da Memória",
+  "expected": "P1 (100 KB) ocupa toda a memória disponível, resultando em 100% de uso e 0% de fragmentação.",
+  "totalMemory": 100,
+  "partitionType": "dynamic",
+  "algorithm": "first-fit",
+  "events": [
+    {
+      "type": "allocate",
+      "process": "P1",
+      "size": 100
+    }
+  ]
+}

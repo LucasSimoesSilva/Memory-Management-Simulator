@@ -1,0 +1,54 @@
+{
+  "name": "Caso 9 - Limpeza Total (Partição Variável)",
+  "expected": "Após liberar todos os processos fora de ordem, a memória retorna a um único bloco livre contíguo de 100 KB.",
+  "totalMemory": 100,
+  "partitionType": "dynamic",
+  "algorithm": "first-fit",
+  "events": [
+    {
+      "type": "allocate",
+      "process": "P1",
+      "size": 10
+    },
+    {
+      "type": "allocate",
+      "process": "P2",
+      "size": 20
+    },
+    {
+      "type": "allocate",
+      "process": "P3",
+      "size": 30
+    },
+    {
+      "type": "allocate",
+      "process": "P4",
+      "size": 15
+    },
+    {
+      "type": "allocate",
+      "process": "P5",
+      "size": 25
+    },
+    {
+      "type": "free",
+      "process": "P3"
+    },
+    {
+      "type": "free",
+      "process": "P1"
+    },
+    {
+      "type": "free",
+      "process": "P5"
+    },
+    {
+      "type": "free",
+      "process": "P2"
+    },
+    {
+      "type": "free",
+      "process": "P4"
+    }
+  ]
+}

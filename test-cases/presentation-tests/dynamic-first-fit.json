@@ -1,0 +1,52 @@
+{
+  "name": "Caso 1 - Partição Variável (First Fit)",
+  "expected": "P6 é alocado no primeiro bloco livre (30 KB, sobrando 10 KB) e P7 é recusado por fragmentação externa.",
+  "totalMemory": 100,
+  "partitionType": "dynamic",
+  "algorithm": "first-fit",
+  "events": [
+    {
+      "type": "allocate",
+      "process": "P1",
+      "size": 20
+    },
+    {
+      "type": "allocate",
+      "process": "P2",
+      "size": 30
+    },
+    {
+      "type": "allocate",
+      "process": "P3",
+      "size": 10
+    },
+    {
+      "type": "allocate",
+      "process": "P4",
+      "size": 25
+    },
+    {
+      "type": "allocate",
+      "process": "P5",
+      "size": 15
+    },
+    {
+      "type": "free",
+      "process": "P2"
+    },
+    {
+      "type": "free",
+      "process": "P4"
+    },
+    {
+      "type": "allocate",
+      "process": "P6",
+      "size": 20
+    },
+    {
+      "type": "allocate",
+      "process": "P7",
+      "size": 28
+    }
+  ]
+}

@@ -1,0 +1,84 @@
+{
+  "name": "Caso 14 - Fragmentação em Tabuleiro de Xadrez",
+  "expected": "Com 50 KB livres intercalados em cinco blocos de 10 KB, P11 (15 KB) é recusado por falta de espaço contíguo.",
+  "totalMemory": 100,
+  "partitionType": "dynamic",
+  "algorithm": "first-fit",
+  "events": [
+    {
+      "type": "allocate",
+      "process": "P1",
+      "size": 10
+    },
+    {
+      "type": "allocate",
+      "process": "P2",
+      "size": 10
+    },
+    {
+      "type": "allocate",
+      "process": "P3",
+      "size": 10
+    },
+    {
+      "type": "allocate",
+      "process": "P4",
+      "size": 10
+    },
+    {
+      "type": "allocate",
+      "process": "P5",
+      "size": 10
+    },
+    {
+      "type": "allocate",
+      "process": "P6",
+      "size": 10
+    },
+    {
+      "type": "allocate",
+      "process": "P7",
+      "size": 10
+    },
+    {
+      "type": "allocate",
+      "process": "P8",
+      "size": 10
+    },
+    {
+      "type": "allocate",
+      "process": "P9",
+      "size": 10
+    },
+    {
+      "type": "allocate",
+      "process": "P10",
+      "size": 10
+    },
+    {
+      "type": "free",
+      "process": "P2"
+    },
+    {
+      "type": "free",
+      "process": "P4"
+    },
+    {
+      "type": "free",
+      "process": "P6"
+    },
+    {
+      "type": "free",
+      "process": "P8"
+    },
+    {
+      "type": "free",
+      "process": "P10"
+    },
+    {
+      "type": "allocate",
+      "process": "P11",
+      "size": 15
+    }
+  ]
+}

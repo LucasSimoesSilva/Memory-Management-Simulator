@@ -1,0 +1,46 @@
+{
+  "name": "Caso 8 - Realocação de Processo",
+  "expected": "Após liberar P1 (20 KB) e realocá-lo via Best Fit, P1 vai para o último bloco livre de 30 KB (sobrando 10 KB) e os espaços iniciais se fundem em 50 KB livres.",
+  "totalMemory": 100,
+  "partitionType": "dynamic",
+  "algorithm": "best-fit",
+  "events": [
+    {
+      "type": "allocate",
+      "process": "P1",
+      "size": 20
+    },
+    {
+      "type": "allocate",
+      "process": "TMP1",
+      "size": 30
+    },
+    {
+      "type": "allocate",
+      "process": "P2",
+      "size": 20
+    },
+    {
+      "type": "allocate",
+      "process": "TMP2",
+      "size": 30
+    },
+    {
+      "type": "free",
+      "process": "TMP1"
+    },
+    {
+      "type": "free",
+      "process": "TMP2"
+    },
+    {
+      "type": "free",
+      "process": "P1"
+    },
+    {
+      "type": "allocate",
+      "process": "P1",
+      "size": 20
+    }
+  ]
+}

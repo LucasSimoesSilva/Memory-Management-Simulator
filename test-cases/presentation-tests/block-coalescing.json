@@ -1,0 +1,36 @@
+{
+  "name": "Caso 6 - Fusão de Blocos Adjacentes (Sanduíche)",
+  "expected": "Ao liberar P1 (20 KB) entre dois espaços livres (10 KB e 15 KB), os três segmentos se fundem em um único bloco livre de 45 KB.",
+  "totalMemory": 45,
+  "partitionType": "dynamic",
+  "algorithm": "first-fit",
+  "events": [
+    {
+      "type": "allocate",
+      "process": "TMP1",
+      "size": 10
+    },
+    {
+      "type": "allocate",
+      "process": "P1",
+      "size": 20
+    },
+    {
+      "type": "allocate",
+      "process": "TMP2",
+      "size": 15
+    },
+    {
+      "type": "free",
+      "process": "TMP1"
+    },
+    {
+      "type": "free",
+      "process": "TMP2"
+    },
+    {
+      "type": "free",
+      "process": "P1"
+    }
+  ]
+}

@@ -1,0 +1,61 @@
+{
+  "name": "Caso 12 - Poeira de Memória (Best Fit)",
+  "expected": "P3, P4 e P5 (10 KB cada) são alocados nos blocos de 11, 12 e 13 KB, deixando fragmentos residuais minúsculos de 1 KB, 2 KB e 3 KB.",
+  "totalMemory": 38,
+  "partitionType": "dynamic",
+  "algorithm": "best-fit",
+  "events": [
+    {
+      "type": "allocate",
+      "process": "TMP1",
+      "size": 11
+    },
+    {
+      "type": "allocate",
+      "process": "P1",
+      "size": 1
+    },
+    {
+      "type": "allocate",
+      "process": "TMP2",
+      "size": 12
+    },
+    {
+      "type": "allocate",
+      "process": "P2",
+      "size": 1
+    },
+    {
+      "type": "allocate",
+      "process": "TMP3",
+      "size": 13
+    },
+    {
+      "type": "free",
+      "process": "TMP1"
+    },
+    {
+      "type": "free",
+      "process": "TMP2"
+    },
+    {
+      "type": "free",
+      "process": "TMP3"
+    },
+    {
+      "type": "allocate",
+      "process": "P3",
+      "size": 10
+    },
+    {
+      "type": "allocate",
+      "process": "P4",
+      "size": 10
+    },
+    {
+      "type": "allocate",
+      "process": "P5",
+      "size": 10
+    }
+  ]
+}

@@ -1,0 +1,174 @@
+{
+  "name": "Caso 18 - Estresse de Renderização",
+  "expected": "Cria 20 blocos iniciais, libera 10 alternados e subdivide 5 deles, gerando 25 segmentos simultâneos na memória.",
+  "totalMemory": 200,
+  "partitionType": "dynamic",
+  "algorithm": "first-fit",
+  "events": [
+    {
+      "type": "allocate",
+      "process": "P1",
+      "size": 10
+    },
+    {
+      "type": "allocate",
+      "process": "P2",
+      "size": 10
+    },
+    {
+      "type": "allocate",
+      "process": "P3",
+      "size": 10
+    },
+    {
+      "type": "allocate",
+      "process": "P4",
+      "size": 10
+    },
+    {
+      "type": "allocate",
+      "process": "P5",
+      "size": 10
+    },
+    {
+      "type": "allocate",
+      "process": "P6",
+      "size": 10
+    },
+    {
+      "type": "allocate",
+      "process": "P7",
+      "size": 10
+    },
+    {
+      "type": "allocate",
+      "process": "P8",
+      "size": 10
+    },
+    {
+      "type": "allocate",
+      "process": "P9",
+      "size": 10
+    },
+    {
+      "type": "allocate",
+      "process": "P10",
+      "size": 10
+    },
+    {
+      "type": "allocate",
+      "process": "P11",
+      "size": 10
+    },
+    {
+      "type": "allocate",
+      "process": "P12",
+      "size": 10
+    },
+    {
+      "type": "allocate",
+      "process": "P13",
+      "size": 10
+    },
+    {
+      "type": "allocate",
+      "process": "P14",
+      "size": 10
+    },
+    {
+      "type": "allocate",
+      "process": "P15",
+      "size": 10
+    },
+    {
+      "type": "allocate",
+      "process": "P16",
+      "size": 10
+    },
+    {
+      "type": "allocate",
+      "process": "P17",
+      "size": 10
+    },
+    {
+      "type": "allocate",
+      "process": "P18",
+      "size": 10
+    },
+    {
+      "type": "allocate",
+      "process": "P19",
+      "size": 10
+    },
+    {
+      "type": "allocate",
+      "process": "P20",
+      "size": 10
+    },
+    {
+      "type": "free",
+      "process": "P2"
+    },
+    {
+      "type": "free",
+      "process": "P4"
+    },
+    {
+      "type": "free",
+      "process": "P6"
+    },
+    {
+      "type": "free",
+      "process": "P8"
+    },
+    {
+      "type": "free",
+      "process": "P10"
+    },
+    {
+      "type": "free",
+      "process": "P12"
+    },
+    {
+      "type": "free",
+      "process": "P14"
+    },
+    {
+      "type": "free",
+      "process": "P16"
+    },
+    {
+      "type": "free",
+      "process": "P18"
+    },
+    {
+      "type": "free",
+      "process": "P20"
+    },
+    {
+      "type": "allocate",
+      "process": "P21",
+      "size": 5
+    },
+    {
+      "type": "allocate",
+      "process": "P22",
+      "size": 5
+    },
+    {
+      "type": "allocate",
+      "process": "P23",
+      "size": 5
+    },
+    {
+      "type": "allocate",
+      "process": "P24",
+      "size": 5
+    },
+    {
+      "type": "allocate",
+      "process": "P25",
+      "size": 5
+    }
+  ]
+}

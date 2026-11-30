@@ -1,0 +1,30 @@
+{
+  "name": "Caso 2 - Partição Fixa (First Fit)",
+  "expected": "P1 ocupa a partição de 20 KB (sobra interna de 8 KB), P2 ocupa a de 40 KB (sobra de 5 KB) e P3 ocupa a de 10 KB (sobra de 5 KB).",
+  "totalMemory": 100,
+  "partitionType": "fixed",
+  "partitions": [
+    10,
+    20,
+    30,
+    40
+  ],
+  "algorithm": "first-fit",
+  "events": [
+    {
+      "type": "allocate",
+      "process": "P1",
+      "size": 12
+    },
+    {
+      "type": "allocate",
+      "process": "P2",
+      "size": 35
+    },
+    {
+      "type": "allocate",
+      "process": "P3",
+      "size": 5
+    }
+  ]
+}
