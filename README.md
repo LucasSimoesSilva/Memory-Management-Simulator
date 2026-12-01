@@ -8,7 +8,7 @@ Simulador de alocação de memória com os algoritmos **First Fit**, **Best Fit*
 
 ### 1. Pré-requisitos
 
-- **[Node.js](https://nodejs.org/) 18 ou mais recente** (testado no Node 22). Para conferir a versão instalada:
+- **[Node.js](https://nodejs.org/) 22 ou mais recente** (testado no Node 22). Para conferir a versão instalada:
 
   ```bash
   node --version
@@ -66,7 +66,7 @@ Atalhos na aba Simular: **→** próximo passo · **←** passo anterior · **Es
 ## Casos de teste e testes automatizados
 
 - [`test-cases/functional-tests/`](test-cases/functional-tests/): casos que cobrem os principais comportamentos, além de arquivos `error-*` que a importação deve recusar.
-- [`test-cases/presentation-tests/`](test-cases/presentation-tests/): cenários pensados para a apresentação.
+- [`test-cases/presentation-tests/`](test-cases/presentation-tests/): cenários pensados para a apresentação do sistema.
 - O formato dos arquivos JSON está descrito em [`test-cases/README.md`](test-cases/README.md).
 
 Para rodar os testes automatizados (usam o test runner nativo do Node, sem dependências extras):
@@ -85,6 +85,7 @@ Memory-Management-Simulator/
 ├── server.js               # Servidor Express: arquivos estáticos + POST /api/simulate
 ├── src/
 │   └── algorithms.js       # Motor da simulação (algoritmos, fila, compactação, métricas)
+│   └── ...                 # Outros arquivos auxiliares para o funcionamento do sistema
 ├── public/                 # Front-end (HTML + CSS + ES modules, sem framework)
 │   ├── index.html
 │   ├── css/                # global.css + um arquivo por aba
