@@ -99,7 +99,7 @@ export function buildContext(draft) {
 }
 
 /**
- * Replays the event sequence and flags invalid rows (spec §7.3).
+ * Replays the event sequence and flags invalid rows.
  */
 export function validateSequence(events, context) {
     const active = new Map(); // id -> index (1-based) of the allocation

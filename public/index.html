@@ -644,55 +644,6 @@
                 </div>
             </article>
 
-            <!-- SAME WORKLOAD IN FIXED PARTITIONS -->
-            <article id="res-fixed-card" class="card res-reveal" style="--i: 5;">
-                <h3 class="card-title">Mesma carga em partições fixas</h3>
-                <p id="res-fixed-subtitle" class="card-subtitle">
-                    Partições de 100, 200, 256 e 340 KB com First Fit. O espaço que sobra dentro de cada partição ocupada é fragmentação interna.
-                </p>
-                <p id="res-fixed-compaction-note" class="res-fixed-note" hidden>
-                    A compactação não se aplica aqui: em partições fixas cada processo fica preso à sua partição, então os números abaixo são os mesmos de uma execução sem compactação.
-                </p>
-
-                <div id="res-fixed-empty" class="res-placeholder">
-                    <p>As partições e o desperdício interno aparecem aqui.</p>
-                </div>
-
-                <div id="res-fixed-content" class="res-fixed-content" hidden>
-                    <div id="res-fixed-bar" class="memory-bar is-fixed res-fixed-bar" role="img"></div>
-                    <div id="res-fixed-ruler" class="memory-ruler res-memory-ruler" aria-hidden="true"></div>
-
-                    <div class="table-wrapper res-table-frame res-fixed-table-wrap">
-                        <table class="data-table res-fixed-table">
-                            <thead>
-                                <tr>
-                                    <th>Partição</th>
-                                    <th>Endereços</th>
-                                    <th>Processo</th>
-                                    <th>Fragmentação interna</th>
-                                </tr>
-                            </thead>
-                            <tbody id="res-fixed-body"></tbody>
-                        </table>
-                    </div>
-
-                    <div class="res-fixed-kpis">
-                        <div class="res-fixed-kpi">
-                            <span>Fragmentação interna total</span>
-                            <strong id="res-fixed-internal">--</strong>
-                        </div>
-                        <div class="res-fixed-kpi">
-                            <span>Utilização real</span>
-                            <strong id="res-fixed-util">--</strong>
-                        </div>
-                        <div class="res-fixed-kpi">
-                            <span>Recusados (sem partição livre)</span>
-                            <strong id="res-fixed-refused">--</strong>
-                        </div>
-                    </div>
-                </div>
-            </article>
-
             <!-- HOW WE CALCULATE -->
             <article class="card res-reveal" style="--i: 6;">
                 <h3 class="card-title">Como calculamos</h3>

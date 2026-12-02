@@ -35,22 +35,6 @@ function currentAlgorithm() {
         : "first-fit";
 }
 
-/**
- * Builds proportional fixed partitions matching the Figma reference (100, 200, 256, 340 for 896 KB)
- * or scales them proportionally to any configured totalMemory.
- */
-function buildDefaultFixedPartitions(totalMemory) {
-    const total = Number(totalMemory) || 896;
-    if (total === 896) {
-        return [100, 200, 256, 340];
-    }
-    const ratios = [100 / 896, 200 / 896, 256 / 896, 340 / 896];
-    const parts = ratios.map((r) => Math.max(1, Math.round(total * r)));
-    const diff = total - parts.reduce((acc, v) => acc + v, 0);
-    parts[parts.length - 1] = Math.max(1, parts[parts.length - 1] + diff);
-    return parts;
-}
-
 function formatEventDescription(step) {
     const ev = step.event ?? {};
     if (ev.type === "compact") return "Compactar memória";
@@ -184,28 +168,7 @@ async function syncResultsData({ forceExecute = false } = {}) {
             }
         }
 
-        // 2. Cross-mode comparison: same workload in fixed partitions (First Fit)
-        let fixedComparison = null;
-        if (appState.config.partitionType !== "fixed") {
-            const fixedPartitions = buildDefaultFixedPartitions(apiCfg.totalMemory);
-            const fixedEvents = apiCfg.events.filter((ev) => ev.type !== "compact");
-            if (fixedEvents.length > 0) {
-                const fixedCfg = {
-                    totalMemory: apiCfg.totalMemory,
-                    partitionType: "fixed",
-                    partitions: fixedPartitions,
-                    events: fixedEvents
-                };
-                const fixedPayload = await fetchSimulation(fixedCfg, ["first-fit"]);
-                if (token !== requestToken) return;
-                fixedComparison = {
-                    partitions: fixedPartitions,
-                    result: fixedPayload["first-fit"]
-                };
-            }
-        }
-
-        latestBundle = { trail, withoutCompaction, fixedComparison };
+        latestBundle = { trail, withoutCompaction };
         renderPopulatedState(latestBundle);
     } catch (error) {
         console.error("Failed to build results:", error);
@@ -294,12 +257,6 @@ function renderEmptyState({ canRunNow }) {
         </tr>
     `;
 
-    // Reset fixed comparison
-    el.fixedCard.hidden = false;
-    el.fixedNote.hidden = true;
-    el.fixedEmpty.hidden = false;
-    el.fixedContent.hidden = true;
-
     // Reset formulas
     [el.formulaUtil, el.formulaExt, el.formulaInt, el.formulaRate].forEach((node) => {
         node.textContent = "aparece após a simulação";
@@ -307,7 +264,7 @@ function renderEmptyState({ canRunNow }) {
     });
 }
 
-function renderPopulatedState({ trail, withoutCompaction, fixedComparison }) {
+function renderPopulatedState({ trail, withoutCompaction }) {
     const config = appState.config;
     const alg = currentAlgorithm();
     const fixed = config.partitionType === "fixed";
@@ -318,7 +275,7 @@ function renderPopulatedState({ trail, withoutCompaction, fixedComparison }) {
     // Header
     el.subtitle.textContent = `${ALGORITHM_LABELS[alg]} · ${fixed ? "Partições fixas" : "Partições variáveis"} · ${config.events.length} eventos`;
     el.btnExport.disabled = false;
-    el.btnSecondary.textContent = "Comparar com Best e Worst Fit";
+    el.btnSecondary.textContent = "Comparar com os demais algoritmos";
     el.btnSecondary.dataset.goTab = "compare";
     el.emptyBanner.classList.add("hidden");
 
@@ -326,7 +283,6 @@ function renderPopulatedState({ trail, withoutCompaction, fixedComparison }) {
     renderFinalMemoryMap(blocks, metrics, totalMemory, fixed);
     renderCompactionCard(trail, withoutCompaction);
     renderHistoryTable(trail.steps);
-    renderFixedComparisonCard(fixedComparison, Boolean(withoutCompaction), fixed);
     renderFormulas(metrics, blocks, totalMemory, fixed);
     updateSegmentSizes();
 }
@@ -598,81 +554,6 @@ function renderHistoryTable(steps) {
         .join("");
 }
 
-function renderFixedComparisonCard(fixedComparison, hadCompaction, alreadyFixed) {
-    if (alreadyFixed || !fixedComparison) {
-        el.fixedCard.hidden = alreadyFixed;
-        return;
-    }
-
-    el.fixedCard.hidden = false;
-    el.fixedEmpty.hidden = true;
-    el.fixedContent.hidden = false;
-    el.fixedNote.hidden = !hadCompaction;
-
-    const { partitions, result } = fixedComparison;
-    const totalMemory = Number(appState.config.totalMemory) || 896;
-
-    el.fixedSubtitle.textContent =
-        `Partições de ${partitions.join(", ")} KB com First Fit. O espaço que sobra dentro de cada partição ocupada é fragmentação interna.`;
-
-    el.fixedBar.innerHTML = result.blocks
-        .map((block) => {
-            const classes = ["memory-segment"];
-            const styles = [`--size: ${block.size}`];
-            const name = block.isUnused ? "Não particionado" : block.isFree ? "Livre" : block.process;
-
-            if (block.isFree) {
-                classes.push("is-free");
-            } else if (block.isUnused) {
-                classes.push("is-unused");
-            } else {
-                styles.push(`--segment-color: ${getProcessColor(block.process, appState.config)}`);
-                if (block.used != null) {
-                    styles.push(`--used: ${((block.used / block.size) * 100).toFixed(2)}%`);
-                }
-            }
-
-            const sizeText = !block.isFree && !block.isUnused && block.used != null
-                ? `${block.used} / ${block.size} KB`
-                : `${block.size} KB`;
-
-            return `
-                <div class="${classes.join(" ")}" style="${styles.join("; ")}">
-                    ${block.partition ? `<span class="cmp-seg-part">Partição ${block.partition}</span>` : ""}
-                    <strong>${escapeHtml(name)}</strong>
-                    <span class="cmp-seg-size">${escapeHtml(sizeText)}</span>
-                    <span class="cmp-seg-range">${block.start}-${block.end}</span>
-                </div>
-            `;
-        })
-        .join("");
-
-    const ticks = [0, 0.25, 0.5, 0.75].map((f) => String(Math.round(totalMemory * f)));
-    ticks.push(`${totalMemory} KB`);
-    el.fixedRuler.innerHTML = ticks.map((t) => `<span>${t}</span>`).join("");
-
-    const partitionBlocks = result.blocks.filter((b) => b.partition != null);
-    el.fixedBody.innerHTML = partitionBlocks
-        .map((b) => {
-            const procLabel = b.isFree ? "Livre" : `${b.process} (${b.used} KB)`;
-            const internalKb = b.isFree ? 0 : b.size - (b.used ?? b.size);
-            return `
-                <tr>
-                    <td>${b.partition} · ${b.size} KB</td>
-                    <td>${b.start}-${b.end}</td>
-                    <td>${escapeHtml(procLabel)}</td>
-                    <td>${internalKb} KB</td>
-                </tr>
-            `;
-        })
-        .join("");
-
-    el.fixedInternal.textContent = `${Math.round(result.metrics.internalFragmentation)} KB`;
-    el.fixedUtil.textContent = formatPercent(result.metrics.finalMemoryUtilization);
-    const refusedList = result.metrics.rejectedProcesses ?? [];
-    el.fixedRefused.textContent = refusedList.length > 0 ? refusedList.join(", ") : "Nenhum";
-}
-
 function renderFormulas(metrics, blocks, totalMemory, fixed) {
     const usedMemory = blocks
         .filter((b) => !b.isFree && !b.isUnused)
@@ -795,17 +676,6 @@ function cacheElements() {
     el.compactionSummary = byId("res-compaction-summary");
     el.compactionBody = byId("res-compaction-body");
     el.historyBody = byId("res-history-body");
-    el.fixedCard = byId("res-fixed-card");
-    el.fixedSubtitle = byId("res-fixed-subtitle");
-    el.fixedNote = byId("res-fixed-compaction-note");
-    el.fixedEmpty = byId("res-fixed-empty");
-    el.fixedContent = byId("res-fixed-content");
-    el.fixedBar = byId("res-fixed-bar");
-    el.fixedRuler = byId("res-fixed-ruler");
-    el.fixedBody = byId("res-fixed-body");
-    el.fixedInternal = byId("res-fixed-internal");
-    el.fixedUtil = byId("res-fixed-util");
-    el.fixedRefused = byId("res-fixed-refused");
     el.formulaUtil = byId("res-formula-util");
     el.formulaExt = byId("res-formula-ext");
     el.formulaInt = byId("res-formula-int");
